@@ -1,19 +1,19 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="ro">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Piano Nutrizionale 1500 kcal</title>
+    <title>Plan Nutrițional 1500 kcal</title>
     <style>
         :root {
-            --bg-color: #f7f9fc;
+            --bg-color: #fff5f7; /* Roz pastel foarte cald și deschis */
             --card-bg: #ffffff;
-            --text-primary: #1a202c;
-            --text-secondary: #4a5568;
-            --accent: #4fd1c5; /* Verde acqua motivante e fresco */
-            --accent-dark: #38b2ac;
-            --accent-light: #e6fffa;
-            --border: #e2e8f0;
+            --text-primary: #37252a;
+            --text-secondary: #7e5c66;
+            --accent: #f0769b; /* Roz pastel vibrant */
+            --accent-dark: #d64773;
+            --accent-light: #fde8ef;
+            --border: #f8cfdc;
         }
 
         * {
@@ -30,13 +30,52 @@
             line-height: 1.5;
         }
 
+        /* Schermata di caricamento finto (1.5s) */
+        #loader-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: #fff2f5;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
+        }
+
+        #loader-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .loader-gif {
+            max-width: 180px;
+            max-height: 180px;
+            object-fit: contain;
+            border-radius: 16px;
+            margin-bottom: 20px;
+        }
+
+        .loader-text {
+            color: var(--accent-dark);
+            font-size: 19px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-align: center;
+            font-family: inherit;
+        }
+
         header {
             background: var(--card-bg);
             padding: 16px 16px 0;
             position: sticky;
             top: 0;
             z-index: 10;
-            box-shadow: 0 2px 10px rgba(79, 209, 197, 0.1);
+            box-shadow: 0 4px 15px rgba(240, 118, 155, 0.12);
         }
 
         h1 {
@@ -55,24 +94,29 @@
             border-radius: 20px;
             padding: 8px 14px;
             font-size: 13px;
-            font-weight: 600;
+            font-weight: 700;
             cursor: pointer;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            box-shadow: 0 3px 8px rgba(240, 118, 155, 0.3);
+            transition: transform 0.1s ease;
+        }
+
+        .macro-btn:active {
+            transform: scale(0.96);
         }
 
         .alert-bar {
-            background: #fffaf0;
-            color: #dd6b20;
+            background: #fff0f3;
+            color: #d64773;
             font-size: 12px;
-            padding: 6px 10px;
-            border-radius: 6px;
+            padding: 7px 12px;
+            border-radius: 8px;
             margin-bottom: 12px;
-            font-weight: 600;
-            border: 1px solid #feebc8;
+            font-weight: 700;
+            border: 1px dashed var(--accent);
             text-align: center;
         }
 
-        /* Navigazione Giorni */
+        /* Navigare Zile */
         .days-nav {
             display: flex;
             overflow-x: auto;
@@ -88,7 +132,7 @@
         .day-tab {
             background: var(--accent-light);
             color: var(--accent-dark);
-            border: 1px solid var(--accent);
+            border: 1px solid var(--border);
             border-radius: 20px;
             padding: 8px 16px;
             font-weight: 600;
@@ -101,11 +145,12 @@
         .day-tab.active {
             background: var(--accent);
             color: white;
+            border-color: var(--accent);
         }
 
         main {
             padding: 16px;
-            padding-bottom: calc(20px + env(safe-area-inset-bottom));
+            padding-bottom: calc(24px + env(safe-area-inset-bottom));
         }
 
         .meal-card {
@@ -113,7 +158,7 @@
             border-radius: 16px;
             padding: 16px;
             margin-bottom: 16px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            box-shadow: 0 4px 15px rgba(240, 118, 155, 0.06);
             border: 1px solid var(--border);
         }
 
@@ -137,9 +182,10 @@
         .meal-code {
             background: var(--accent-light);
             color: var(--accent-dark);
-            padding: 2px 6px;
+            padding: 2px 7px;
             border-radius: 6px;
             font-size: 12px;
+            font-weight: 700;
             cursor: pointer;
         }
 
@@ -147,16 +193,16 @@
             font-size: 12px;
             color: var(--text-secondary);
             font-weight: 600;
-            background: #edf2f7;
+            background: #fff0f3;
             padding: 4px 8px;
             border-radius: 8px;
             text-align: right;
         }
 
         .meal-desc {
-            font-size: 15px;
+            font-size: 14.5px;
             margin: 8px 0;
-            color: #2d3748;
+            color: var(--text-primary);
         }
 
         .tag-btn {
@@ -170,6 +216,11 @@
             cursor: pointer;
             width: 100%;
             margin-top: 8px;
+            transition: background-color 0.2s;
+        }
+
+        .tag-btn:hover {
+            background-color: #fbd6e3;
         }
 
         /* Bottom Sheet Modal */
@@ -179,7 +230,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 0, 0, 0.5);
+            background: rgba(45, 20, 28, 0.45);
             opacity: 0;
             pointer-events: none;
             transition: opacity 0.3s ease;
@@ -196,7 +247,7 @@
             bottom: 0;
             left: 0;
             width: 100%;
-            max-height: 90vh;
+            max-height: 88vh;
             background: var(--card-bg);
             border-radius: 24px 24px 0 0;
             transform: translateY(100%);
@@ -245,15 +296,16 @@
         }
 
         .alt-item {
-            padding: 12px 20px;
-            border-bottom: 1px solid var(--border);
+            padding: 14px 20px;
+            border-bottom: 1px solid #fae8ee;
             font-size: 14px;
+            line-height: 1.45;
         }
 
-        /* Stili per il Modal dei Macro */
+        /* Tabs per Top Alimente */
         .macro-tabs-container {
             display: flex;
-            background: #edf2f7;
+            background: #fff2f5;
             padding: 8px;
             border-bottom: 1px solid var(--border);
             position: sticky;
@@ -277,12 +329,12 @@
         .m-tab.active {
             background: white;
             color: var(--accent-dark);
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            box-shadow: 0 2px 5px rgba(240, 118, 155, 0.15);
         }
 
         .food-item {
             padding: 12px 20px;
-            border-bottom: 1px solid var(--border);
+            border-bottom: 1px solid #fae8ee;
         }
         
         .food-header {
@@ -290,139 +342,155 @@
             justify-content: space-between;
             font-weight: 700;
             margin-bottom: 4px;
-            color: #2d3748;
+            color: var(--text-primary);
+            font-size: 14px;
         }
 
         .food-detail {
             display: flex;
-            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
             font-size: 12px;
-            color: #718096;
-            background: #f7fafc;
-            padding: 6px;
+            background: #fff8f9;
+            padding: 6px 10px;
             border-radius: 6px;
+            border: 1px solid #fde4ec;
         }
 
-        .badge-pro { color: #3182ce; font-weight: bold; }
-        .badge-carb { color: #d69e2e; font-weight: bold; }
-        .badge-fat { color: #e53e3e; font-weight: bold; }
-
+        .badge-pro { color: #2563eb; font-weight: bold; }
+        .badge-carb { color: #d97706; font-weight: bold; }
+        .badge-fib { color: #059669; font-weight: bold; }
+        .badge-fat { color: #9333ea; font-weight: bold; }
     </style>
 </head>
 <body>
 
+    <div id="loader-screen">
+        <img src="loading.gif" alt="Se încarcă..." class="loader-gif">
+        <div class="loader-text">you can do It, i love you</div>
+    </div>
+
     <header>
         <h1>
-            <span>Deficit 1500 kcal</span>
-            <button class="macro-btn" onclick="openMacrosModal()">Migliori Alimenti</button>
+            <span>Plan 1500 kcal</span>
+            <button class="macro-btn" onclick="openMacrosModal()">Top Alimente</button>
         </h1>
-        <div class="alert-bar">⚠️ Regola d'oro: Massimo 2 tuorli d'uovo al giorno totali.</div>
+        <div class="alert-bar">🌸 Reține: Maxim 2 gălbenușuri de ou întregi pe zi.</div>
         <div class="days-nav" id="daysNav">
-            <!-- Tabs generate via JS -->
-        </div>
+            </div>
     </header>
 
     <main id="app-content">
-        <!-- Contenuto generato via JS -->
-    </main>
+        </main>
 
     <div class="overlay" id="overlay" onclick="closeSheet()"></div>
 
-    <!-- Modal per Alternative e Macro -->
     <div class="bottom-sheet" id="bottomSheet">
         <div class="sheet-header">
-            <h2 id="sheetTitle">Alternative</h2>
+            <h2 id="sheetTitle">Opțiuni</h2>
             <button class="close-btn" onclick="closeSheet()">&times;</button>
         </div>
         <div class="sheet-content" id="sheetContent"></div>
     </div>
 
     <script>
-        // Distribuzione calorica aggiornata: Colazione più ricca, spuntini leggeri
+        // Gestione loader: scompare esattamente dopo 1.5 secondi
+        window.addEventListener('DOMContentLoaded', () => {
+            init();
+            setTimeout(() => {
+                const loader = document.getElementById('loader-screen');
+                if (loader) {
+                    loader.classList.add('hidden');
+                }
+            }, 1500);
+        });
+
+        // Ținte calorice zilnice (~1500 kcal): mic dejun voluminos, gustări mici
         const macrosGuide = {
-            "C": "Obiettivo: ~380 kcal | Alto volume",
-            "S1": "Obiettivo: ~90 kcal | Leggero",
-            "P": "Obiettivo: ~430 kcal | Trasportabile",
-            "S2": "Obiettivo: ~90 kcal | Spezza-fame",
-            "CEN": "Obiettivo: ~510 kcal | One-Pan"
+            "C": "Volum mare: ~390 kcal | 28g P | 35g C | 12g G",
+            "S1": "Ușoară: ~80 kcal | 3g P | 10g C | 3g G",
+            "P": "La pachet: ~430 kcal | 33g P | 38g C | 13g G",
+            "S2": "Sățioasă: ~90 kcal | 5g P | 10g C | 3g G",
+            "CEN": "One-Pan: ~510 kcal | 38g P | 30g C | 16g G"
         };
 
         const alternativesData = {
-            "C_Colazione": [
-                "<strong>[C1] Maxi Omelette Volume:</strong> 1 uovo intero + 200g albume liquido, 150g spinaci cotti in padella, 2 fette Wasa integrali. (Super saziante).",
-                "<strong>[C2] Porridge Proteico:</strong> 40g avena cotta in acqua/latte mandorla + 200g albume cotto a crema (o 150g yogurt greco 0%), 100g frutti di bosco.",
-                "<strong>[C3] Yogurt Bowl XL:</strong> 250g yogurt greco 0%, 30g avena, 100g mirtilli/fragole, 10g burro di arachidi o mandorle.",
-                "<strong>[C4] Pancake Rapido:</strong> 40g avena, 150g albume, 10g cacao (cotto in padella coperta) + 50g yogurt greco spalmato sopra.",
-                "<strong>⚡ OPZIONE VELOCE:</strong> 1 vasetto fiocchi di latte light (200g) + 1 mela + 10g mandorle."
+            "C_MicDejun": [
+                "<strong>[C1] Omletă Mare cu Spanac:</strong> 1 ou întreg + 200g albuș lichid (Lidl/Kaufland) bătute și gătite la tigaie, 150g frunze de spanac călite rapid, 2 felii Wasa Integrale.",
+                "<strong>[C2] Porridge Voluminos de Ovăz:</strong> 40g fulgi de ovăz fierți în apă și îndulcitor + 180g albuș amestecat la final până devine o cremă + 100g fructe de pădure congelate.",
+                "<strong>[C3] Bol Dens cu Iaurt Grecesc:</strong> 250g iaurt grecesc 2% (Olympus / Pilos), 30g ovăz fin, 100g căpșuni/afine și 10g semințe de chia sau in măcinat.",
+                "<strong>[C4] Clătite Pufoase la Tigaie:</strong> 40g ovăz măcinat, 160g albuș, 10g pudră de cacao crudă; se coace cu capac + 60g iaurt grecesc 2% uns deasupra.",
+                "<strong>⚡ OPȚIUNE RAPIDĂ:</strong> 200g perle de brânză cottage 2% (Covalact / Fagăraș) + 1 măr mare tăiat cuburi cu scorțișoară + 1 felie Wasa."
             ],
-            "S1_Spuntino1": [
-                "10g mandorle o noci + Tè verde o caffè amaro.",
-                "100g frutti di bosco + 100g yogurt greco 0%.",
-                "1 mela piccola o 1 kiwi.",
-                "1 gambo di sedano con 10g di burro di arachidi spalmato."
+            "S1_Gustare1": [
+                "10g migdale crude sau nuci românești + cafea/ceai verde neîndulcit.",
+                "1 măr mediu crocant sau 1 pară.",
+                "1 kiwi copt + 100g iaurt degresat 0.1%.",
+                "100g afine proaspete sau căpșuni."
             ],
-            "P_Pranzo": [
-                "<strong>[P1] Passata di Lenticchie e Feta (Thermos):</strong> 300g vellutata di lenticchie (facile da frullare e trasportare) + 50g feta sbriciolata sopra a freddo + 1 cucchiaino d'olio.",
-                "<strong>[P2] Crema di Ceci e Uova sode:</strong> 250g crema/passata di ceci + 2 uova sode (solo se non mangiate a colazione, altrimenti usa 100g tofu) + pomodorini.",
-                "<strong>[P3] Insalata Tonno e Fagioli:</strong> 1 scatola tonno al naturale (112g sgocciolato), 150g fagioli cannellini, pomodorini, 10g olio evo.",
-                "<strong>[P4] Avanzi One-Pan:</strong> Doppia porzione della cena (es. mix legumi + merluzzo/tofu) riscaldata al microonde a scuola.",
-                "<strong>⚡ OPZIONE VELOCE:</strong> Salata in busta + 150g fiocchi di latte + 3 fette Wasa."
+            "P_Pranz": [
+                "<strong>[P1] Supă Cremă de Linte Roșie (la Termos):</strong> 300g linte roșie fiartă și pasată fin cu morcov/chimen + 50g brânză telemea de capră sau Feta sfărâmată deasupra + 1 linguriță ulei măsline.",
+                "<strong>[P2] Pastă Fină de Năut și Legume:</strong> 250g năut pasat (sau humus făcut în casă) + 2 ouă fierte tari (doar dacă NU ai mâncat ou întreg dimineața) + roșii cherry.",
+                "<strong>[P3] Salată Rece de Fasole și Ton:</strong> 1 conservă mică de ton în suc propriu (scursă bine), 160g fasole albă/roșie fiartă la conservă, castraveți murați sau proaspeți, 5g ulei măsline.",
+                "<strong>[P4] Porție Dublă de la Cină:</strong> Legumele congelate cu merluciu sau tofu pregătite aseară și încălzite direct la școală.",
+                "<strong>⚡ OPȚIUNE SUPERMARKET:</strong> Salată la pungă (mix Eisberg) + 1 conservă de năut clătită + 50g telemea light / Feta + 2 felii Wasa."
             ],
-            "S2_Spuntino2": [
-                "150g carote baby + 30g hummus di ceci.",
-                "15g di cioccolato fondente (>85%).",
-                "1 kiwi + 10g di noci.",
-                "Mezzo misurino di proteine in polvere con acqua (rapidissimo a scuola)."
+            "S2_Gustare2": [
+                "Fâșii de morcovi proaspeți și ardei gras + 30g humus cumpărat.",
+                "15g ciocolată neagră cu peste 80% cacao.",
+                "1 kefir mic degresat (200ml) de la Napolact / Olympus.",
+                "1 iaurt mic grecesc 2% (125g) amestecat cu scorțișoară."
             ],
             "CEN_Cina": [
-                "<strong>[CEN1] Merluzzo e Mix Legumi (1 Padella):</strong> 200g merluzzo (o nasello) + 300g mix legumi surgelati (piselli/carote/fagiolini). Salta tutto in padella con 10g olio evo e spezie. Zero sbattimento.",
-                "<strong>[CEN2] Tofu Strapazzato ed Edamame:</strong> 150g tofu sbriciolato tipo uova + 250g edamame surgelati, 1 cucchiaio salsa di soia, 10g olio. Cuoce in 10 minuti in padella.",
-                "<strong>[CEN3] Uova in Purgatorio di Lenticchie:</strong> 250g lenticchie in scatola stufate con mezza tazza di passata di pomodoro. Rompici dentro 2 uova intere col coperchio. (Attenzione: salta questa se hai mangiato uova a colazione/pranzo).",
-                "<strong>[CEN4] Salmone e Verdure:</strong> 120g salmone fresco/surgelato + 300g broccoli o zucchine in padella + 1 fetta Wasa."
+                "<strong>[CEN1] Merluciu și Mix de Legume (Totul într-o tigaie):</strong> 200g file de merluciu sau cod congelat pus în tigaie cu capac alături de 300g mix de legume congelate (fasole verde, mazăre, morcovi de la Edenia/Daucy), 1 lingură ulei măsline, usturoi și ierburi. Se face în 12 min.",
+                "<strong>[CEN2] Tofu Rumenit și Edamame:</strong> 150g tofu natur tăiat cuburi + 200g boabe de soia edamame congelate, 1 lingură sos de soia, 10g ulei de măsline; călite rapid la foc mare.",
+                "<strong>[CEN3] Mâncărică de Linte cu Ouă Poșate:</strong> 250g linte la conservă încălzită cu 100g passata de roșii și busuioc; sparge deasupra 2 ouă întregi și pune capacul 4 minute (doar dacă nu ai consumat ouă la mic dejun).",
+                "<strong>[CEN4] Somon la Tigaie cu Broccoli:</strong> 130g file de somon + 300g buchețele de broccoli congelate trase la tigaie cu puțin usturoi + zeamă de lămâie.",
+                "<strong>⚡ OPȚIUNE RAPIDĂ:</strong> 200g brânză de vaci slabă amestecată cu mărar + 1 conservă mică de linte/năut clătită + 2 felii Wasa."
             ]
         };
 
-        // Database dei migliori alimenti per macro (per 100g)
+        // Top 10 alimente per macronutrient (100g)
         const macroFoods = {
             P: [
-                { name: "Albume d'uovo", cal: 50, p: 11, c: 0, f: 0 },
-                { name: "Merluzzo / Nasello", cal: 82, p: 18, c: 0, f: 1 },
-                { name: "Tonno al naturale", cal: 110, p: 25, c: 0, f: 1 },
-                { name: "Yogurt Greco 0%", cal: 52, p: 10, c: 4, f: 0 },
-                { name: "Fiocchi di latte Light", cal: 85, p: 13, c: 4, f: 2 },
-                { name: "Tofu al naturale", cal: 144, p: 15, c: 2, f: 8 },
-                { name: "Gamberi sgusciati", cal: 80, p: 16, c: 1, f: 1 },
-                { name: "Salmone", cal: 208, p: 20, c: 0, f: 13 },
-                { name: "Uovo intero", cal: 143, p: 13, c: 1, f: 10 },
-                { name: "Feta", cal: 264, p: 14, c: 4, f: 21 }
+                { name: "Albuș de ou lichid", cal: 50, p: 11, c: 0.7, fib: 0, f: 0.2 },
+                { name: "File de Cod / Merluciu", cal: 82, p: 18, c: 0, fib: 0, f: 0.8 },
+                { name: "Creveți decorticați", cal: 85, p: 18, c: 0.5, fib: 0, f: 1 },
+                { name: "Ton în suc propriu (scurs)", cal: 110, p: 25, c: 0, fib: 0, f: 1 },
+                { name: "Iaurt Grecesc 0% (Olympus)", cal: 57, p: 10, c: 4, fib: 0, f: 0.2 },
+                { name: "Perle de brânză cottage 2%", cal: 78, p: 12, c: 3, fib: 0, f: 2 },
+                { name: "Tofu natur ferm", cal: 125, p: 14, c: 2, fib: 1.5, f: 6 },
+                { name: "Ou întreg de găină", cal: 143, p: 13, c: 1, fib: 0, f: 10 },
+                { name: "Păstrăv / Somon proaspăt", cal: 180, p: 20, c: 0, fib: 0, f: 10 },
+                { name: "Brânză Feta / Telemea", cal: 260, p: 15, c: 2, fib: 0, f: 21 }
             ],
             C: [
-                { name: "Zucchine (Alto Volume)", cal: 15, p: 1, c: 3, f: 0 },
-                { name: "Spinaci", cal: 23, p: 3, c: 4, f: 0 },
-                { name: "Fragole / Frutti rossi", cal: 32, p: 1, c: 8, f: 0 },
-                { name: "Patate dolci (cotte)", cal: 86, p: 2, c: 20, f: 0 },
-                { name: "Lenticchie (cotte)", cal: 116, p: 9, c: 20, f: 0 },
-                { name: "Piselli surgelati", cal: 81, p: 5, c: 14, f: 0 },
-                { name: "Ceci (scatola)", cal: 120, p: 7, c: 18, f: 2 },
-                { name: "Fiocchi d'Avena", cal: 389, p: 17, c: 66, f: 7 },
-                { name: "Wasa Integrali", cal: 334, p: 10, c: 61, f: 2 },
-                { name: "Pasta integrale (cruda)", cal: 350, p: 13, c: 65, f: 2 }
+                { name: "Dovlecei / Zucchini (Volum)", cal: 16, p: 1.2, c: 3, fib: 1, f: 0.3 },
+                { name: "Spanac frunze proaspăt", cal: 23, p: 2.9, c: 3.6, fib: 2.2, f: 0.4 },
+                { name: "Căpșuni proaspete", cal: 32, p: 0.7, c: 7.7, fib: 2, f: 0.3 },
+                { name: "Mazăre verde congelată", cal: 81, p: 5.4, c: 14, fib: 5.7, f: 0.4 },
+                { name: "Cartof dulce fiert", cal: 86, p: 1.6, c: 20, fib: 3, f: 0.1 },
+                { name: "Linte fiartă (conservă)", cal: 116, p: 9, c: 20, fib: 7.9, f: 0.4 },
+                { name: "Năut fiert (conservă)", cal: 125, p: 7.5, c: 19, fib: 6, f: 2.2 },
+                { name: "Pâine Wasa Delikatess", cal: 334, p: 10, c: 61, fib: 18, f: 1.5 },
+                { name: "Fulgi de ovăz fini", cal: 375, p: 13, c: 62, fib: 10, f: 7 },
+                { name: "Paste integrale (crude)", cal: 348, p: 13, c: 65, fib: 8, f: 2.5 }
             ],
-            F: [
-                { name: "Olio Extra Vergine", cal: 899, p: 0, c: 0, f: 100 },
-                { name: "Noci macadamia/Pecan", cal: 718, p: 8, c: 14, f: 72 },
-                { name: "Noci classiche", cal: 654, p: 15, c: 14, f: 65 },
-                { name: "Burro di arachidi 100%", cal: 588, p: 25, c: 20, f: 50 },
-                { name: "Mandorle", cal: 579, p: 21, c: 22, f: 50 },
-                { name: "Cioccolato Fond. 85%", cal: 598, p: 11, c: 22, f: 52 },
-                { name: "Semi di Chia", cal: 486, p: 17, c: 42, f: 31 },
-                { name: "Avocado", cal: 160, p: 2, c: 9, f: 15 },
-                { name: "Olive verdi", cal: 145, p: 1, c: 4, f: 15 },
-                { name: "Semi di lino", cal: 534, p: 18, c: 29, f: 42 }
+            FIB: [
+                { name: "Tărâțe de Psyllium", cal: 189, p: 1.5, c: 0, fib: 71, f: 0.5 },
+                { name: "Semințe de Chia", cal: 486, p: 17, c: 42, fib: 34, f: 31 },
+                { name: "Pâine Wasa Fibre", cal: 330, p: 13, c: 43, fib: 29, f: 4.5 },
+                { name: "Semințe de in măcinate", cal: 534, p: 18, c: 29, fib: 27, f: 42 },
+                { name: "Tărâțe de ovăz", cal: 246, p: 17, c: 51, fib: 18, f: 7 },
+                { name: "Fasole neagră/roșie fiartă", cal: 127, p: 8.9, c: 23, fib: 8.7, f: 0.5 },
+                { name: "Linte fiartă", cal: 116, p: 9, c: 20, fib: 7.9, f: 0.4 },
+                { name: "Zmeură congelată/proaspătă", cal: 52, p: 1.2, c: 12, fib: 6.5, f: 0.6 },
+                { name: "Năut boabe fiert", cal: 125, p: 7.5, c: 19, fib: 6, f: 2.2 },
+                { name: "Anghinare / Broccoli gătit", cal: 45, p: 3, c: 8, fib: 5.4, f: 0.4 }
             ]
         };
 
-        // Schema di 14 giorni (Variazione per stimolo)
+        // Generare ciclu 14 zile
         const days = [];
         const pattern = [
             { c: "C1", s1: "S1", p: "P1", s2: "S2", cen: "CEN1" },
@@ -439,11 +507,11 @@
             days.push({
                 day: i,
                 meals: [
-                    { type: "Colazione", cat: "C_Colazione", code: p.c, macros: macrosGuide["C"] },
-                    { type: "Spuntino 1", cat: "S1_Spuntino1", code: p.s1, macros: macrosGuide["S1"] },
-                    { type: "Pranzo", cat: "P_Pranzo", code: p.p, macros: macrosGuide["P"] },
-                    { type: "Spuntino 2", cat: "S2_Spuntino2", code: p.s2, macros: macrosGuide["S2"] },
-                    { type: "Cena", cat: "CEN_Cina", code: p.cen, macros: macrosGuide["CEN"] }
+                    { type: "Micul Dejun", cat: "C_MicDejun", code: p.c, macros: macrosGuide["C"] },
+                    { type: "Gustare 1", cat: "S1_Gustare1", code: p.s1, macros: macrosGuide["S1"] },
+                    { type: "Prânz (la pachet)", cat: "P_Pranz", code: p.p, macros: macrosGuide["P"] },
+                    { type: "Gustare 2", cat: "S2_Gustare2", code: p.s2, macros: macrosGuide["S2"] },
+                    { type: "Cină (Tigaie One-Pan)", cat: "CEN_Cina", code: p.cen, macros: macrosGuide["CEN"] }
                 ]
             });
         }
@@ -457,7 +525,7 @@
             const nav = document.getElementById('daysNav');
             let tabsHtml = '';
             for (let i = 1; i <= 14; i++) {
-                tabsHtml += `<button class="day-tab ${i === 1 ? 'active' : ''}" onclick="selectDay(${i})" id="tab-${i}">Giorno ${i}</button>`;
+                tabsHtml += `<button class="day-tab ${i === 1 ? 'active' : ''}" onclick="selectDay(${i})" id="tab-${i}">Ziua ${i}</button>`;
             }
             nav.innerHTML = tabsHtml;
         }
@@ -482,8 +550,8 @@
 
             let html = `
                 <div style="display:flex; justify-content:space-between; margin-bottom:12px; align-items:center;">
-                    <h2 style="margin:0; font-size:20px; color:var(--text-primary);">Menù Giorno ${dayNum}</h2>
-                    <span style="background:var(--accent); color:white; padding:4px 10px; border-radius:12px; font-weight:bold; font-size:14px;">~1500 kcal</span>
+                    <h2 style="margin:0; font-size:19px; color:var(--text-primary);">Meniul Zilei ${dayNum}</h2>
+                    <span style="background:var(--accent); color:white; padding:4px 10px; border-radius:12px; font-weight:700; font-size:13px;">~1500 kcal</span>
                 </div>
             `;
 
@@ -497,7 +565,7 @@
                         <div class="meal-desc">
                             ${getDescFromCode(meal.cat, meal.code)}
                         </div>
-                        <button class="tag-btn" onclick="openAlternatives('${meal.cat}')">🔄 Cambia alternativa (${meal.type})</button>
+                        <button class="tag-btn" onclick="openAlternatives('${meal.cat}')">🔄 Înlocuiește masa (${meal.type})</button>
                     </div>
                 `;
             });
@@ -507,7 +575,7 @@
 
         function openAlternatives(cat) {
             const alts = alternativesData[cat];
-            document.getElementById('sheetTitle').innerText = `Sostituzioni`;
+            document.getElementById('sheetTitle').innerText = `Opțiuni Alternative`;
             const content = document.getElementById('sheetContent');
             content.innerHTML = '';
 
@@ -519,25 +587,23 @@
         }
 
         function openMacrosModal() {
-            document.getElementById('sheetTitle').innerText = `Migliori Alimenti (per 100g)`;
+            document.getElementById('sheetTitle').innerText = `Top Alimente Eficiente (la 100g)`;
             const content = document.getElementById('sheetContent');
             
-            // Inserisce i tab
             content.innerHTML = `
                 <div class="macro-tabs-container">
                     <button class="m-tab active" id="mtab-P" onclick="renderMacroList('P')">Proteine</button>
-                    <button class="m-tab" id="mtab-C" onclick="renderMacroList('C')">Carboidrati</button>
-                    <button class="m-tab" id="mtab-F" onclick="renderMacroList('F')">Grassi</button>
+                    <button class="m-tab" id="mtab-C" onclick="renderMacroList('C')">Carbohidrați</button>
+                    <button class="m-tab" id="mtab-FIB" onclick="renderMacroList('FIB')">Fibre</button>
                 </div>
                 <div id="macroListContent"></div>
             `;
             
-            renderMacroList('P'); // Carica proteine di default
+            renderMacroList('P');
             showModal();
         }
 
         function renderMacroList(macroType) {
-            // Aggiorna stile tab
             document.querySelectorAll('.m-tab').forEach(t => t.classList.remove('active'));
             document.getElementById(`mtab-${macroType}`).classList.add('active');
 
@@ -553,9 +619,10 @@
                             <span>${food.cal} kcal</span>
                         </div>
                         <div class="food-detail">
-                            <span class="badge-pro">Pro: ${food.p}g</span>
-                            <span class="badge-carb">Carbo: ${food.c}g</span>
-                            <span class="badge-fat">Grassi: ${food.f}g</span>
+                            <span class="badge-pro">P: ${food.p}g</span>
+                            <span class="badge-carb">C: ${food.c}g</span>
+                            <span class="badge-fib">Fibre: ${food.fib}g</span>
+                            <span class="badge-fat">G: ${food.f}g</span>
                         </div>
                     </div>
                 `;
@@ -574,8 +641,6 @@
             document.getElementById('bottomSheet').classList.remove('active');
             document.body.style.overflow = '';
         }
-
-        document.addEventListener('DOMContentLoaded', init);
     </script>
 </body>
 </html>
