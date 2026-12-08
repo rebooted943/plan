@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ro">
+<html lang="it">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Plan Nutrițional 1500 kcal</title>
+    <title>Piano Nutrizionale 1500 kcal</title>
     <style>
         :root {
             --bg-color: #fff5f7; /* Roz pastel foarte cald și deschis */
@@ -366,16 +366,16 @@
 <body>
 
     <div id="loader-screen">
-        <img src="loading.gif" alt="Se încarcă..." class="loader-gif">
+        <img src="loading.gif" alt="Caricamento..." class="loader-gif">
         <div class="loader-text">you can do It, i love you</div>
     </div>
 
     <header>
         <h1>
-            <span>Plan 1500 kcal</span>
-            <button class="macro-btn" onclick="openMacrosModal()">Top Alimente</button>
+            <span>Deficit 1500 kcal</span>
+            <button class="macro-btn" onclick="openMacrosModal()">Top Alimenti</button>
         </h1>
-        <div class="alert-bar">🌸 Reține: Maxim 2 gălbenușuri de ou întregi pe zi.</div>
+        <div class="alert-bar">🌸 Regola d'oro: Massimo 2 tuorli d'uovo al giorno.</div>
         <div class="days-nav" id="daysNav">
             </div>
     </header>
@@ -387,7 +387,7 @@
 
     <div class="bottom-sheet" id="bottomSheet">
         <div class="sheet-header">
-            <h2 id="sheetTitle">Opțiuni</h2>
+            <h2 id="sheetTitle">Opzioni</h2>
             <button class="close-btn" onclick="closeSheet()">&times;</button>
         </div>
         <div class="sheet-content" id="sheetContent"></div>
@@ -405,92 +405,91 @@
             }, 1500);
         });
 
-        // Ținte calorice zilnice (~1500 kcal): mic dejun voluminos, gustări mici
+        // Distribuzione della dieta precedente: colazione più ricca, spuntini leggeri
         const macrosGuide = {
-            "C": "Volum mare: ~390 kcal | 28g P | 35g C | 12g G",
-            "S1": "Ușoară: ~80 kcal | 3g P | 10g C | 3g G",
-            "P": "La pachet: ~430 kcal | 33g P | 38g C | 13g G",
-            "S2": "Sățioasă: ~90 kcal | 5g P | 10g C | 3g G",
-            "CEN": "One-Pan: ~510 kcal | 38g P | 30g C | 16g G"
+            "C": "Obiettivo: ~380 kcal | Alto volume",
+            "S1": "Obiettivo: ~90 kcal | Leggero",
+            "P": "Obiettivo: ~430 kcal | Trasportabile",
+            "S2": "Obiettivo: ~90 kcal | Spezza-fame",
+            "CEN": "Obiettivo: ~510 kcal | One-Pan"
         };
 
         const alternativesData = {
-            "C_MicDejun": [
-                "<strong>[C1] Omletă Mare cu Spanac:</strong> 1 ou întreg + 200g albuș lichid (Lidl/Kaufland) bătute și gătite la tigaie, 150g frunze de spanac călite rapid, 2 felii Wasa Integrale.",
-                "<strong>[C2] Porridge Voluminos de Ovăz:</strong> 40g fulgi de ovăz fierți în apă și îndulcitor + 180g albuș amestecat la final până devine o cremă + 100g fructe de pădure congelate.",
-                "<strong>[C3] Bol Dens cu Iaurt Grecesc:</strong> 250g iaurt grecesc 2% (Olympus / Pilos), 30g ovăz fin, 100g căpșuni/afine și 10g semințe de chia sau in măcinat.",
-                "<strong>[C4] Clătite Pufoase la Tigaie:</strong> 40g ovăz măcinat, 160g albuș, 10g pudră de cacao crudă; se coace cu capac + 60g iaurt grecesc 2% uns deasupra.",
-                "<strong>⚡ OPȚIUNE RAPIDĂ:</strong> 200g perle de brânză cottage 2% (Covalact / Fagăraș) + 1 măr mare tăiat cuburi cu scorțișoară + 1 felie Wasa."
+            "C_Colazione": [
+                "<strong>[C1] Maxi Omelette Volume:</strong> 1 uovo intero + 200g albume liquido, 150g spinaci cotti in padella, 2 fette Wasa integrali. (Super saziante).",
+                "<strong>[C2] Porridge Proteico:</strong> 40g avena cotta in acqua/latte mandorla + 200g albume cotto a crema (o 150g yogurt greco 0%), 100g frutti di bosco.",
+                "<strong>[C3] Yogurt Bowl XL:</strong> 250g yogurt greco 0%, 30g avena, 100g mirtilli/fragole, 10g burro di arachidi o mandorle.",
+                "<strong>[C4] Pancake Rapido:</strong> 40g avena, 150g albume, 10g cacao (cotto in padella coperta) + 50g yogurt greco spalmato sopra.",
+                "<strong>⚡ OPZIONE VELOCE:</strong> 1 vasetto fiocchi di latte light (200g) + 1 mela + 10g mandorle."
             ],
-            "S1_Gustare1": [
-                "10g migdale crude sau nuci românești + cafea/ceai verde neîndulcit.",
-                "1 măr mediu crocant sau 1 pară.",
-                "1 kiwi copt + 100g iaurt degresat 0.1%.",
-                "100g afine proaspete sau căpșuni."
+            "S1_Spuntino1": [
+                "10g mandorle o noci + Tè verde o caffè amaro.",
+                "100g frutti di bosco + 100g yogurt greco 0%.",
+                "1 mela piccola o 1 kiwi.",
+                "1 gambo di sedano con 10g di burro di arachidi spalmato."
             ],
-            "P_Pranz": [
-                "<strong>[P1] Supă Cremă de Linte Roșie (la Termos):</strong> 300g linte roșie fiartă și pasată fin cu morcov/chimen + 50g brânză telemea de capră sau Feta sfărâmată deasupra + 1 linguriță ulei măsline.",
-                "<strong>[P2] Pastă Fină de Năut și Legume:</strong> 250g năut pasat (sau humus făcut în casă) + 2 ouă fierte tari (doar dacă NU ai mâncat ou întreg dimineața) + roșii cherry.",
-                "<strong>[P3] Salată Rece de Fasole și Ton:</strong> 1 conservă mică de ton în suc propriu (scursă bine), 160g fasole albă/roșie fiartă la conservă, castraveți murați sau proaspeți, 5g ulei măsline.",
-                "<strong>[P4] Porție Dublă de la Cină:</strong> Legumele congelate cu merluciu sau tofu pregătite aseară și încălzite direct la școală.",
-                "<strong>⚡ OPȚIUNE SUPERMARKET:</strong> Salată la pungă (mix Eisberg) + 1 conservă de năut clătită + 50g telemea light / Feta + 2 felii Wasa."
+            "P_Pranzo": [
+                "<strong>[P1] Passata di Lenticchie e Feta (Thermos):</strong> 300g vellutata di lenticchie (facile da frullare e trasportare) + 50g feta sbriciolata sopra a freddo + 1 cucchiaino d'olio.",
+                "<strong>[P2] Crema di Ceci e Uova sode:</strong> 250g crema/passata di ceci + 2 uova sode (solo se non mangiate a colazione, altrimenti usa 100g tofu) + pomodorini.",
+                "<strong>[P3] Insalata Tonno e Fagioli:</strong> 1 scatola tonno al naturale (112g sgocciolato), 150g fagioli cannellini, pomodorini, 10g olio evo.",
+                "<strong>[P4] Avanzi One-Pan:</strong> Doppia porzione della cena (es. mix legumi + merluzzo/tofu) riscaldata al microonde a scuola.",
+                "<strong>⚡ OPZIONE VELOCE:</strong> Salata in busta + 150g fiocchi di latte + 3 fette Wasa."
             ],
-            "S2_Gustare2": [
-                "Fâșii de morcovi proaspeți și ardei gras + 30g humus cumpărat.",
-                "15g ciocolată neagră cu peste 80% cacao.",
-                "1 kefir mic degresat (200ml) de la Napolact / Olympus.",
-                "1 iaurt mic grecesc 2% (125g) amestecat cu scorțișoară."
+            "S2_Spuntino2": [
+                "150g carote baby + 30g hummus di ceci.",
+                "15g di cioccolato fondente (>85%).",
+                "1 kiwi + 10g di noci.",
+                "Mezzo misurino di proteine in polvere con acqua (rapidissimo a scuola)."
             ],
             "CEN_Cina": [
-                "<strong>[CEN1] Merluciu și Mix de Legume (Totul într-o tigaie):</strong> 200g file de merluciu sau cod congelat pus în tigaie cu capac alături de 300g mix de legume congelate (fasole verde, mazăre, morcovi de la Edenia/Daucy), 1 lingură ulei măsline, usturoi și ierburi. Se face în 12 min.",
-                "<strong>[CEN2] Tofu Rumenit și Edamame:</strong> 150g tofu natur tăiat cuburi + 200g boabe de soia edamame congelate, 1 lingură sos de soia, 10g ulei de măsline; călite rapid la foc mare.",
-                "<strong>[CEN3] Mâncărică de Linte cu Ouă Poșate:</strong> 250g linte la conservă încălzită cu 100g passata de roșii și busuioc; sparge deasupra 2 ouă întregi și pune capacul 4 minute (doar dacă nu ai consumat ouă la mic dejun).",
-                "<strong>[CEN4] Somon la Tigaie cu Broccoli:</strong> 130g file de somon + 300g buchețele de broccoli congelate trase la tigaie cu puțin usturoi + zeamă de lămâie.",
-                "<strong>⚡ OPȚIUNE RAPIDĂ:</strong> 200g brânză de vaci slabă amestecată cu mărar + 1 conservă mică de linte/năut clătită + 2 felii Wasa."
+                "<strong>[CEN1] Merluzzo e Mix Legumi (1 Padella):</strong> 200g merluzzo (o nasello) + 300g mix legumi surgelati (piselli/carote/fagiolini). Salta tutto in padella con 10g olio evo e spezie. Zero sbattimento.",
+                "<strong>[CEN2] Tofu Strapazzato ed Edamame:</strong> 150g tofu sbriciolato tipo uova + 250g edamame surgelati, 1 cucchiaio salsa di soia, 10g olio. Cuoce in 10 minuti in padella.",
+                "<strong>[CEN3] Uova in Purgatorio di Lenticchie:</strong> 250g lenticchie in scatola stufate con mezza tazza di passata di pomodoro. Rompici dentro 2 uova intere col coperchio. (Attenzione: salta questa se hai mangiato uova a colazione/pranzo).",
+                "<strong>[CEN4] Salmone e Verdure:</strong> 120g salmone fresco/surgelato + 300g broccoli o zucchine in padella + 1 fetta Wasa."
             ]
         };
 
-        // Top 10 alimente per macronutrient (100g)
+        // Alimenti della dieta precedente (per 100g). La fibra resta nel tab attuale.
         const macroFoods = {
             P: [
-                { name: "Albuș de ou lichid", cal: 50, p: 11, c: 0.7, fib: 0, f: 0.2 },
-                { name: "File de Cod / Merluciu", cal: 82, p: 18, c: 0, fib: 0, f: 0.8 },
-                { name: "Creveți decorticați", cal: 85, p: 18, c: 0.5, fib: 0, f: 1 },
-                { name: "Ton în suc propriu (scurs)", cal: 110, p: 25, c: 0, fib: 0, f: 1 },
-                { name: "Iaurt Grecesc 0% (Olympus)", cal: 57, p: 10, c: 4, fib: 0, f: 0.2 },
-                { name: "Perle de brânză cottage 2%", cal: 78, p: 12, c: 3, fib: 0, f: 2 },
-                { name: "Tofu natur ferm", cal: 125, p: 14, c: 2, fib: 1.5, f: 6 },
-                { name: "Ou întreg de găină", cal: 143, p: 13, c: 1, fib: 0, f: 10 },
-                { name: "Păstrăv / Somon proaspăt", cal: 180, p: 20, c: 0, fib: 0, f: 10 },
-                { name: "Brânză Feta / Telemea", cal: 260, p: 15, c: 2, fib: 0, f: 21 }
+                { name: "Albume d'uovo", cal: 50, p: 11, c: 0, fib: 0, f: 0 },
+                { name: "Merluzzo / Nasello", cal: 82, p: 18, c: 0, fib: 0, f: 1 },
+                { name: "Tonno al naturale", cal: 110, p: 25, c: 0, fib: 0, f: 1 },
+                { name: "Yogurt Greco 0%", cal: 52, p: 10, c: 4, fib: 0, f: 0 },
+                { name: "Fiocchi di latte Light", cal: 85, p: 13, c: 4, fib: 0, f: 2 },
+                { name: "Tofu al naturale", cal: 144, p: 15, c: 2, fib: 1.5, f: 8 },
+                { name: "Gamberi sgusciati", cal: 80, p: 16, c: 1, fib: 0, f: 1 },
+                { name: "Salmone", cal: 208, p: 20, c: 0, fib: 0, f: 13 },
+                { name: "Uovo intero", cal: 143, p: 13, c: 1, fib: 0, f: 10 },
+                { name: "Feta", cal: 264, p: 14, c: 4, fib: 0, f: 21 }
             ],
             C: [
-                { name: "Dovlecei / Zucchini (Volum)", cal: 16, p: 1.2, c: 3, fib: 1, f: 0.3 },
-                { name: "Spanac frunze proaspăt", cal: 23, p: 2.9, c: 3.6, fib: 2.2, f: 0.4 },
-                { name: "Căpșuni proaspete", cal: 32, p: 0.7, c: 7.7, fib: 2, f: 0.3 },
-                { name: "Mazăre verde congelată", cal: 81, p: 5.4, c: 14, fib: 5.7, f: 0.4 },
-                { name: "Cartof dulce fiert", cal: 86, p: 1.6, c: 20, fib: 3, f: 0.1 },
-                { name: "Linte fiartă (conservă)", cal: 116, p: 9, c: 20, fib: 7.9, f: 0.4 },
-                { name: "Năut fiert (conservă)", cal: 125, p: 7.5, c: 19, fib: 6, f: 2.2 },
-                { name: "Pâine Wasa Delikatess", cal: 334, p: 10, c: 61, fib: 18, f: 1.5 },
-                { name: "Fulgi de ovăz fini", cal: 375, p: 13, c: 62, fib: 10, f: 7 },
-                { name: "Paste integrale (crude)", cal: 348, p: 13, c: 65, fib: 8, f: 2.5 }
+                { name: "Zucchine (Alto Volume)", cal: 15, p: 1, c: 3, fib: 1, f: 0 },
+                { name: "Spinaci", cal: 23, p: 3, c: 4, fib: 2.2, f: 0 },
+                { name: "Fragole / Frutti rossi", cal: 32, p: 1, c: 8, fib: 2, f: 0 },
+                { name: "Patate dolci (cotte)", cal: 86, p: 2, c: 20, fib: 3, f: 0 },
+                { name: "Lenticchie (cotte)", cal: 116, p: 9, c: 20, fib: 7.9, f: 0 },
+                { name: "Piselli surgelati", cal: 81, p: 5, c: 14, fib: 5.7, f: 0 },
+                { name: "Ceci (scatola)", cal: 120, p: 7, c: 18, fib: 6, f: 2 },
+                { name: "Fiocchi d'Avena", cal: 389, p: 17, c: 66, fib: 10, f: 7 },
+                { name: "Wasa Integrali", cal: 334, p: 10, c: 61, fib: 18, f: 2 },
+                { name: "Pasta integrale (cruda)", cal: 350, p: 13, c: 65, fib: 8, f: 2 }
             ],
             FIB: [
-                { name: "Tărâțe de Psyllium", cal: 189, p: 1.5, c: 0, fib: 71, f: 0.5 },
-                { name: "Semințe de Chia", cal: 486, p: 17, c: 42, fib: 34, f: 31 },
-                { name: "Pâine Wasa Fibre", cal: 330, p: 13, c: 43, fib: 29, f: 4.5 },
-                { name: "Semințe de in măcinate", cal: 534, p: 18, c: 29, fib: 27, f: 42 },
-                { name: "Tărâțe de ovăz", cal: 246, p: 17, c: 51, fib: 18, f: 7 },
-                { name: "Fasole neagră/roșie fiartă", cal: 127, p: 8.9, c: 23, fib: 8.7, f: 0.5 },
-                { name: "Linte fiartă", cal: 116, p: 9, c: 20, fib: 7.9, f: 0.4 },
-                { name: "Zmeură congelată/proaspătă", cal: 52, p: 1.2, c: 12, fib: 6.5, f: 0.6 },
-                { name: "Năut boabe fiert", cal: 125, p: 7.5, c: 19, fib: 6, f: 2.2 },
-                { name: "Anghinare / Broccoli gătit", cal: 45, p: 3, c: 8, fib: 5.4, f: 0.4 }
+                { name: "Crusca di psyllio", cal: 189, p: 1.5, c: 0, fib: 71, f: 0.5 },
+                { name: "Semi di chia", cal: 486, p: 17, c: 42, fib: 34, f: 31 },
+                { name: "Wasa Fibre", cal: 330, p: 13, c: 43, fib: 29, f: 4.5 },
+                { name: "Semi di lino macinati", cal: 534, p: 18, c: 29, fib: 27, f: 42 },
+                { name: "Crusca d'avena", cal: 246, p: 17, c: 51, fib: 18, f: 7 },
+                { name: "Fagioli neri/rossi cotti", cal: 127, p: 8.9, c: 23, fib: 8.7, f: 0.5 },
+                { name: "Lenticchie cotte", cal: 116, p: 9, c: 20, fib: 7.9, f: 0.4 },
+                { name: "Lamponi", cal: 52, p: 1.2, c: 12, fib: 6.5, f: 0.6 },
+                { name: "Ceci cotti", cal: 125, p: 7.5, c: 19, fib: 6, f: 2.2 },
+                { name: "Carciofi / broccoli cotti", cal: 45, p: 3, c: 8, fib: 5.4, f: 0.4 }
             ]
         };
 
-        // Generare ciclu 14 zile
+        // Schema di 14 giorni della dieta precedente
         const days = [];
         const pattern = [
             { c: "C1", s1: "S1", p: "P1", s2: "S2", cen: "CEN1" },
@@ -507,11 +506,11 @@
             days.push({
                 day: i,
                 meals: [
-                    { type: "Micul Dejun", cat: "C_MicDejun", code: p.c, macros: macrosGuide["C"] },
-                    { type: "Gustare 1", cat: "S1_Gustare1", code: p.s1, macros: macrosGuide["S1"] },
-                    { type: "Prânz (la pachet)", cat: "P_Pranz", code: p.p, macros: macrosGuide["P"] },
-                    { type: "Gustare 2", cat: "S2_Gustare2", code: p.s2, macros: macrosGuide["S2"] },
-                    { type: "Cină (Tigaie One-Pan)", cat: "CEN_Cina", code: p.cen, macros: macrosGuide["CEN"] }
+                    { type: "Colazione", cat: "C_Colazione", code: p.c, macros: macrosGuide["C"] },
+                    { type: "Spuntino 1", cat: "S1_Spuntino1", code: p.s1, macros: macrosGuide["S1"] },
+                    { type: "Pranzo", cat: "P_Pranzo", code: p.p, macros: macrosGuide["P"] },
+                    { type: "Spuntino 2", cat: "S2_Spuntino2", code: p.s2, macros: macrosGuide["S2"] },
+                    { type: "Cena", cat: "CEN_Cina", code: p.cen, macros: macrosGuide["CEN"] }
                 ]
             });
         }
@@ -525,7 +524,7 @@
             const nav = document.getElementById('daysNav');
             let tabsHtml = '';
             for (let i = 1; i <= 14; i++) {
-                tabsHtml += `<button class="day-tab ${i === 1 ? 'active' : ''}" onclick="selectDay(${i})" id="tab-${i}">Ziua ${i}</button>`;
+                tabsHtml += `<button class="day-tab ${i === 1 ? 'active' : ''}" onclick="selectDay(${i})" id="tab-${i}">Giorno ${i}</button>`;
             }
             nav.innerHTML = tabsHtml;
         }
@@ -550,7 +549,7 @@
 
             let html = `
                 <div style="display:flex; justify-content:space-between; margin-bottom:12px; align-items:center;">
-                    <h2 style="margin:0; font-size:19px; color:var(--text-primary);">Meniul Zilei ${dayNum}</h2>
+                    <h2 style="margin:0; font-size:19px; color:var(--text-primary);">Menù Giorno ${dayNum}</h2>
                     <span style="background:var(--accent); color:white; padding:4px 10px; border-radius:12px; font-weight:700; font-size:13px;">~1500 kcal</span>
                 </div>
             `;
@@ -565,7 +564,7 @@
                         <div class="meal-desc">
                             ${getDescFromCode(meal.cat, meal.code)}
                         </div>
-                        <button class="tag-btn" onclick="openAlternatives('${meal.cat}')">🔄 Înlocuiește masa (${meal.type})</button>
+                        <button class="tag-btn" onclick="openAlternatives('${meal.cat}')">🔄 Cambia alternativa (${meal.type})</button>
                     </div>
                 `;
             });
@@ -575,7 +574,7 @@
 
         function openAlternatives(cat) {
             const alts = alternativesData[cat];
-            document.getElementById('sheetTitle').innerText = `Opțiuni Alternative`;
+            document.getElementById('sheetTitle').innerText = `Sostituzioni`;
             const content = document.getElementById('sheetContent');
             content.innerHTML = '';
 
@@ -587,13 +586,13 @@
         }
 
         function openMacrosModal() {
-            document.getElementById('sheetTitle').innerText = `Top Alimente Eficiente (la 100g)`;
+            document.getElementById('sheetTitle').innerText = `Migliori Alimenti (per 100g)`;
             const content = document.getElementById('sheetContent');
             
             content.innerHTML = `
                 <div class="macro-tabs-container">
                     <button class="m-tab active" id="mtab-P" onclick="renderMacroList('P')">Proteine</button>
-                    <button class="m-tab" id="mtab-C" onclick="renderMacroList('C')">Carbohidrați</button>
+                    <button class="m-tab" id="mtab-C" onclick="renderMacroList('C')">Carboidrati</button>
                     <button class="m-tab" id="mtab-FIB" onclick="renderMacroList('FIB')">Fibre</button>
                 </div>
                 <div id="macroListContent"></div>
@@ -622,7 +621,7 @@
                             <span class="badge-pro">P: ${food.p}g</span>
                             <span class="badge-carb">C: ${food.c}g</span>
                             <span class="badge-fib">Fibre: ${food.fib}g</span>
-                            <span class="badge-fat">G: ${food.f}g</span>
+                            <span class="badge-fat">Grassi: ${food.f}g</span>
                         </div>
                     </div>
                 `;
